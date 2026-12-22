@@ -1,0 +1,789 @@
+/* ==========================================================================
+   ALIGNMENT BOARD GAME - INTERACTIVE BOARD & TOKEN ANIMATIONS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Board Outer Wrapper & SVG Layer
+   -------------------------------------------------------------------------- */
+.board-wrapper {
+    position: relative;
+    width: min(88vw, min(52vh, 440px));
+    height: min(88vw, min(52vh, 440px));
+    aspect-ratio: 1 / 1;
+    background: var(--board-bg);
+    border: 2px solid var(--border-glass-hover);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft), var(--shadow-glow);
+    overflow: hidden;
+    user-select: none;
+    touch-action: manipulation;
+    margin: 0 auto;
+}
+
+#boardSvg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* SVG Line Paths */
+.svg-board-frame {
+    fill: none;
+    stroke: var(--board-line);
+    stroke-width: 6;
+    rx: 12px;
+}
+
+.svg-line {
+    stroke: var(--board-line);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+/* Glowing move rays connecting selected node to valid destinations */
+.svg-move-ray {
+    stroke: var(--p1-color);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 8 6;
+    animation: dashMove 1s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes dashMove {
+    from { stroke-dashoffset: 28; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Winning ray overlay */
+.svg-win-ray {
+    stroke: var(--accent-gold);
+    stroke-width: 10;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 12px var(--accent-gold));
+    animation: winPulse 0.8s ease-in-out infinite alternate;
+    z-index: 5;
+}
+
+@keyframes winPulse {
+    from { opacity: 0.7; stroke-width: 8; }
+    to { opacity: 1; stroke-width: 12; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Interactive Grid Nodes (0 to 8)
+   -------------------------------------------------------------------------- */
+.nodes-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.board-node {
+    position: absolute;
+    width: clamp(34px, 10.5%, 48px);
+    height: clamp(34px, 10.5%, 48px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--node-bg);
+    border: 3px solid var(--node-border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    outline: none;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.node-center {
+    width: clamp(40px, 12.5%, 56px);
+    height: clamp(40px, 12.5%, 56px);
+    border-width: 4px;
+}
+
+.board-node.valid-target,
+.board-node.valid-dest {
+    border-color: var(--p1-color);
+    box-shadow: 0 0 16px var(--p1-glow), inset 0 0 10px var(--p1-glow);
+    animation: nodePulse 1.2s infinite alternate;
+}
+
+@keyframes nodePulse {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* --------------------------------------------------------------------------
+   3. Tokens Container & Animations
+   -------------------------------------------------------------------------- */
+.tokens-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.token-piece {
+    position: absolute;
+    width: clamp(34px, 10.5%, 48px);
+    height: clamp(40px, 12.5%, 56px);
+    transform: translate(-50%, -60%);
+    pointer-events: auto;
+    cursor: grab;
+    transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.25s ease,
+                filter 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Bottleneck Race Tokens - Compact & Neat */
+.bottleneck-token {
+    width: clamp(26px, 7.5vw, 36px) !important;
+    height: clamp(30px, 9vw, 42px) !important;
+}
+
+.bottleneck-token.at-base-token {
+    width: clamp(22px, 6vw, 30px) !important;
+    height: clamp(26px, 7vw, 36px) !important;
+    transform: translate(-50%, -60%) scale(0.85);
+}
+
+/* Alignment Game 3D Circular Disc Tokens */
+.alignment-token {
+    width: clamp(36px, 11%, 50px) !important;
+    height: clamp(36px, 11%, 50px) !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+.alignment-token.selected {
+    transform: translate(-50%, -50%) scale(1.25) !important;
+    z-index: 10;
+    animation: discBounce 0.8s infinite alternate;
+}
+
+@keyframes discBounce {
+    0% { transform: translate(-50%, -50%) scale(1.2) !important; }
+    100% { transform: translate(-50%, -50%) scale(1.32) !important; }
+}
+
+.alignment-token.p1-token.selected {
+    filter: drop-shadow(0 0 14px var(--p1-color)) drop-shadow(0 0 25px var(--p1-color));
+}
+
+.alignment-token.p2-token.selected {
+    filter: drop-shadow(0 0 14px var(--p2-color)) drop-shadow(0 0 25px var(--p2-color));
+}
+
+.disc-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.token-piece.dragging {
+    cursor: grabbing;
+    transition: none !important;
+    z-index: 20;
+}
+
+.pawn-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    transition: filter 0.25s ease;
+}
+
+/* Selected Token Highlight (Movement Phase / Dice Roll) */
+.token-piece.selected {
+    transform: translate(-50%, -60%) scale(1.25);
+    z-index: 10;
+    animation: tokenBounce 0.8s infinite alternate;
+}
+
+.token-p1.selected .pawn-svg, .p1-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px var(--p1-color)) drop-shadow(0 0 25px var(--p1-color));
+}
+
+.token-p2.selected .pawn-svg, .p2-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px var(--p2-color)) drop-shadow(0 0 25px var(--p2-color));
+}
+
+.bottleneck-token.p1-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px #00f2fe) drop-shadow(0 0 25px #00f2fe) !important;
+}
+
+.bottleneck-token.p2-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px #ff4d6d) drop-shadow(0 0 25px #ff4d6d) !important;
+}
+
+.p3-token.selected .pawn-svg, .bottleneck-token.p3-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px #10b981) drop-shadow(0 0 25px #10b981) !important;
+}
+
+.p4-token.selected .pawn-svg, .bottleneck-token.p4-token.selected .pawn-svg {
+    filter: drop-shadow(0 0 14px #a855f7) drop-shadow(0 0 25px #a855f7) !important;
+}
+
+@keyframes tokenBounce {
+    0% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1.32); }
+}
+
+/* Token Placement Animation */
+.token-piece.just-placed {
+    animation: placePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes placePop {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(-45deg); opacity: 0; }
+    80% { transform: translate(-50%, -50%) scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Winning Token Glow */
+.token-piece.winning-token {
+    animation: winGlow 0.6s infinite alternate ease-in-out;
+    z-index: 12;
+}
+
+@keyframes winGlow {
+    0% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 20px #ffd700; }
+    100% { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 35px #ffd700, 0 0 50px #ffffff; }
+}
+
+/* SVG Board Styles for Bottleneck 5x5 Matrix */
+.bottleneck-board-wrapper {
+    width: min(98vw, calc(100dvh - 210px), 580px) !important;
+    height: min(98vw, calc(100dvh - 210px), 580px) !important;
+    aspect-ratio: 1 / 1 !important;
+    border: none !important;
+    border-radius: 14px;
+    background: transparent !important;
+    overflow: hidden;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+#bottleneckSvg {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+}
+
+.base-box {
+    stroke-width: 3.5;
+    rx: 12px;
+    transition: all 0.3s ease;
+}
+.p1-base-box { stroke: #00f2fe; fill: rgba(0, 242, 254, 0.18); filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.4)); }
+.p2-base-box { stroke: #ff4d6d; fill: rgba(255, 77, 109, 0.18); filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.4)); }
+.p3-base-box { stroke: #10b981; fill: rgba(16, 185, 129, 0.18); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4)); }
+.p4-base-box { stroke: #a855f7; fill: rgba(168, 85, 247, 0.18); filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.4)); }
+
+.p1-x-line { stroke: #00f2fe; stroke-width: 3.5; stroke-linecap: round; }
+.p2-x-line { stroke: #ff4d6d; stroke-width: 3.5; stroke-linecap: round; }
+.p3-x-line { stroke: #10b981; stroke-width: 3.5; stroke-linecap: round; }
+.p4-x-line { stroke: #a855f7; stroke-width: 3.5; stroke-linecap: round; }
+
+.base-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    text-anchor: middle;
+    letter-spacing: 0.8px;
+}
+.p1-text { fill: #00f2fe; text-shadow: 0 0 8px rgba(0, 242, 254, 0.8); }
+.p2-text { fill: #ff4d6d; text-shadow: 0 0 8px rgba(255, 77, 109, 0.8); }
+.p3-text { fill: #10b981; text-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
+.p4-text { fill: #a855f7; text-shadow: 0 0 8px rgba(168, 85, 247, 0.8); }
+
+.center-win-box {
+    fill: rgba(255, 215, 0, 0.22);
+    stroke: #ffd700;
+    stroke-width: 4;
+    rx: 14px;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+    animation: goalBoxGlow 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes goalBoxGlow {
+    0% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+    100% { filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.9)); }
+}
+
+.center-x-line {
+    stroke: #ffd700;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+}
+.center-win-text {
+    fill: #ffd700;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    text-anchor: middle;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.wait-zone-box {
+    fill: rgba(30, 41, 59, 0.7);
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 4;
+    rx: 10px;
+}
+.p1-wait { stroke: #00f2fe; }
+.p2-wait { stroke: #ff4d6d; }
+.p3-wait { stroke: #10b981; }
+.p4-wait { stroke: #a855f7; }
+
+.wait-text {
+    fill: rgba(255, 255, 255, 0.95);
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.5px;
+}
+.entry-arrow {
+    fill: #ffd700;
+    font-size: 16px;
+    font-weight: 900;
+    text-anchor: middle;
+    dominant-baseline: central;
+    opacity: 0.95;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0 6px #ffd700);
+}
+
+/* Gate Icon Styles (Wait Box Lock / Unlock) */
+.gate-icon {
+    font-size: 16px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    user-select: none;
+    pointer-events: none;
+}
+
+.gate-icon.gate-locked {
+    filter: drop-shadow(0 0 6px rgba(255, 77, 109, 0.9));
+    opacity: 0.95;
+}
+
+.gate-icon.gate-unlocked {
+    filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.9));
+    opacity: 1;
+}
+
+.unlocked-wait-box {
+    fill: rgba(0, 242, 254, 0.22) !important;
+    stroke: #00f2fe !important;
+    stroke-dasharray: none !important;
+    stroke-width: 3.5px !important;
+    filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.8));
+}
+
+/* Bottleneck Target Destination Markers (Interactive & High visibility) */
+.bottleneck-target-marker {
+    position: absolute;
+    width: clamp(32px, 9.5%, 44px);
+    height: clamp(32px, 9.5%, 44px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 3px dashed #ffd700;
+    background: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.8);
+    pointer-events: auto;
+    cursor: pointer;
+    animation: targetMarkerPulse 1s infinite alternate ease-in-out;
+    z-index: 15;
+}
+
+@keyframes targetMarkerPulse {
+    0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+/* Pair Target Marker Special Styling */
+.pair-target-marker {
+    border: 3px solid #00ffff !important;
+    background: rgba(0, 255, 255, 0.4) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.9), inset 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+.pair-marker-label {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 20, 40, 0.9);
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* ==========================================================================
+   LUDO MOBILE ARENA & 4-CORNER PLAYER DICE LAYOUT
+   ========================================================================== */
+
+.ludo-mobile-dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    padding: 0.15rem;
+    margin: auto 0;
+    box-sizing: border-box;
+}
+
+.ludo-arena-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    gap: 0.35rem;
+    margin: auto;
+}
+
+.ludo-players-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    align-items: center;
+    width: 100%;
+    max-width: min(98vw, calc(100dvh - 200px), 620px);
+    padding: 0 0.15rem;
+    box-sizing: border-box;
+}
+
+/* Individual 4 Player Corner Zones */
+.ludo-corner-zone {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+/* Explicit Grid Placement so Top-Right (P3 Green) and Bottom-Right (P4 Yellow) never jump left */
+.p1-zone { grid-column: 1; justify-self: start; }
+.p2-zone { grid-column: 1; justify-self: start; }
+.p3-zone { grid-column: 2; justify-self: end; margin-left: auto; }
+.p4-zone { grid-column: 2; justify-self: end; margin-left: auto; }
+
+/* Corner Player Name Badge */
+.corner-name {
+    font-size: clamp(0.78rem, 2.7vw, 1rem);
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+}
+
+.corner-blue .corner-name { border-color: rgba(59, 130, 246, 0.7); color: #60a5fa; }
+.corner-red .corner-name { border-color: rgba(239, 68, 68, 0.7); color: #f87171; }
+.corner-green .corner-name { border-color: rgba(34, 197, 94, 0.7); color: #4ade80; }
+.corner-yellow .corner-name { border-color: rgba(234, 179, 8, 0.7); color: #facc15; }
+
+/* Corner Dice Wrapper */
+.corner-dice-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+/* Standalone Large 3D Cube Dice Button (No inner box nesting, Large Markings) */
+.ludo-corner-dice {
+    width: clamp(46px, 12.5vw, 64px);
+    height: clamp(46px, 12.5vw, 64px);
+    min-width: clamp(46px, 12.5vw, 64px);
+    min-height: clamp(46px, 12.5vw, 64px);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #e2e8f0);
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2.5px 4px rgba(255, 255, 255, 1), inset 0 -3px 4px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.ludo-corner-dice .dice-val {
+    font-size: clamp(1.75rem, 5.2vw, 2.5rem);
+    line-height: 1;
+    color: #0f172a;
+    font-weight: 900;
+}
+
+.ludo-corner-dice.active-dice {
+    cursor: pointer;
+    animation: diceBounce 1.1s infinite alternate cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.red-dice.active-dice {
+    border-color: #ef4444;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.green-dice.active-dice {
+    border-color: #22c55e;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.yellow-dice.active-dice {
+    border-color: #eab308;
+    box-shadow: 0 0 18px rgba(234, 179, 8, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.blue-dice.active-dice {
+    border-color: #3b82f6;
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.ludo-corner-dice.inactive-dice {
+    opacity: 0.45;
+    filter: grayscale(40%);
+    pointer-events: none;
+}
+
+.ludo-corner-dice.rolling-3d-dice {
+    animation: dice3DTumble 0.12s infinite ease-in-out !important;
+}
+
+.ludo-corner-dice.dice-landed-bounce {
+    animation: diceLandBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+@keyframes diceBounce {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-4px) scale(1.08); }
+}
+
+@keyframes dice3DTumble {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-14px) rotate(90deg) scale(1.22); }
+    50% { transform: translateY(-22px) rotate(180deg) scale(1.28); }
+    75% { transform: translateY(-12px) rotate(270deg) scale(1.2); }
+    100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+@keyframes diceLandBounce {
+    0% { transform: scale(1.35) translateY(-12px); }
+    40% { transform: scale(0.85, 1.18) translateY(3px); }
+    70% { transform: scale(1.12, 0.94) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* Center Board Area */
+.ludo-board-center-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.ludo-board-frame {
+    width: min(98vw, calc(100dvh - 210px), 580px) !important;
+    height: min(98vw, calc(100dvh - 210px), 580px) !important;
+    aspect-ratio: 1 / 1 !important;
+    border: none !important;
+    border-radius: 14px;
+    background: transparent !important;
+    overflow: hidden;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+#ludoBoardSvg {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+}
+
+/* Ludo King Style Continuous Hop Jump for Movable Pawns */
+.ludo-king-pawn-jump {
+    animation: ludoKingPawnHop 0.6s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ludoKingPawnHop {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+/* Ludo King Pulsating Ground Target Ring */
+.ludo-king-ground-ring {
+    animation: ludoKingRingPulse 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes ludoKingRingPulse {
+    0% { stroke: #facc15; stroke-width: 2px; opacity: 0.7; filter: drop-shadow(0 0 3px #facc15); }
+    100% { stroke: #ffffff; stroke-width: 4px; opacity: 1; filter: drop-shadow(0 0 8px #facc15); }
+}
+
+/* Glowing Pulsating Ring for Movable Pawns */
+.pulse-token-glow {
+    animation: tokenGlowPulse 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes tokenGlowPulse {
+    0% { stroke: #facc15; stroke-width: 3.5px; filter: drop-shadow(0 0 4px #facc15); }
+    100% { stroke: #ffffff; stroke-width: 5.5px; filter: drop-shadow(0 0 10px #facc15); }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bottleneck Corner Dice & Outer Screen Edge Layout                         */
+/* -------------------------------------------------------------------------- */
+.bottleneck-dashboard {
+    padding: 0.25rem 0.5rem;
+}
+
+.bottleneck-arena-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 0.25rem;
+    box-sizing: border-box;
+}
+
+.bottleneck-players-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+}
+
+.bottleneck-players-row.top-row {
+    margin-bottom: 0.2rem;
+}
+
+.bottleneck-players-row.bottom-row {
+    margin-top: 0.2rem;
+}
+
+.bt-corner-zone {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 12px;
+}
+
+.bt-corner-dice {
+    width: clamp(48px, 12vw, 64px);
+    height: clamp(48px, 12vw, 64px);
+    min-width: clamp(48px, 12vw, 64px);
+    min-height: clamp(48px, 12vw, 64px);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #e2e8f0);
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2.5px 4px rgba(255, 255, 255, 1);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bt-corner-dice .dice-val {
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    line-height: 1;
+    color: #0f172a;
+    font-weight: 900;
+}
+
+.bt-corner-dice.active-dice {
+    cursor: pointer;
+    animation: diceBounce 1.1s infinite alternate cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cyan-dice.active-dice {
+    border-color: #00f2fe;
+    box-shadow: 0 0 18px rgba(0, 242, 254, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.amber-dice.active-dice, .red-dice.active-dice {
+    border-color: #ff4d6d;
+    box-shadow: 0 0 18px rgba(255, 77, 109, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.green-dice.active-dice {
+    border-color: #00f5d4;
+    box-shadow: 0 0 18px rgba(0, 245, 212, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.purple-dice.active-dice {
+    border-color: #7b2cbf;
+    box-shadow: 0 0 18px rgba(123, 44, 191, 0.9), inset 0 0 8px rgba(255, 255, 255, 1);
+}
+
+.bt-corner-dice.inactive-dice {
+    opacity: 0.4;
+    filter: grayscale(50%);
+    pointer-events: none;
+}
+
+.bt-corner-dice.rolling {
+    animation: dice3DTumble 0.12s infinite ease-in-out !important;
+}
+
+.bottleneck-board-center-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+

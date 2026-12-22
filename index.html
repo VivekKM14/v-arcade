@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>LUDO, INDIAN LUDO & ALIGNMENT - Strategy Board Games</title>
+    <meta name="description" content="Play Ludo Classic, Indian Ludo (Ashta Chamma / Chauka Bara 5x5) and Alignment strategy board games.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+    <!-- Landing Screen / Game Selection Hub -->
+    <div id="landingScreen" class="landing-screen">
+        <!-- Ambient Glowing Background Elements -->
+        <div class="landing-ambient-glow glow-cyan"></div>
+        <div class="landing-ambient-glow glow-purple"></div>
+
+        <div class="landing-card glass-card">
+            <!-- Simulated Top Banner Test Ad (Main Menu) -->
+            <div id="menuTestAdBanner" class="test-ad-banner" role="region" aria-label="Test Banner Ad">
+                <span class="test-ad-badge">TEST AD</span>
+                <div class="test-ad-copy" id="menuTestAdTap">
+                    <span class="test-ad-title">Simulated Banner • 320×50</span>
+                    <span class="test-ad-sub">Tap to test ad click</span>
+                </div>
+                <button type="button" class="test-ad-dismiss" id="menuTestAdCloseBtn" aria-label="Hide test banner">&times;</button>
+            </div>
+
+            <!-- Hero Header & Branding -->
+            <div class="landing-hero">
+                <div class="hub-badge-pill">
+                    <span class="live-dot"></span>
+                    <span class="hub-badge-text">V8.0 ARCADE HUB</span>
+                </div>
+                <h1 class="hero-title v-arcade-title">
+                    <span class="title-gradient">V-ARCADE</span>
+                </h1>
+                <p class="hero-tagline">SELECT YOUR CHALLENGE</p>
+
+                <!-- Gamer Profile Tag Capsule -->
+                <div class="profile-capsule">
+                    <div class="profile-avatar">
+                        <span class="avatar-icon">🎮</span>
+                    </div>
+                    <div class="profile-input-wrapper">
+                        <label for="playerNameInput" class="profile-label">PLAYER TAG</label>
+                        <input type="text" id="playerNameInput" class="name-input-box" placeholder="Enter Name" value="Vivek" maxlength="15" autocomplete="off" spellcheck="false">
+                    </div>
+                    <button id="saveNameBtn" class="save-name-pill-btn" title="Save Player Tag">
+                        <span class="save-btn-text">SAVE</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- V-Arcade Game Selection Slider (Swipeable, Card Peek) -->
+            <div class="arcade-slider-wrapper">
+                <div class="game-cards-container arcade-slider" id="arcadeSlider">
+                    <!-- Card 1: LUDO CLASSIC -->
+                    <div class="game-card arcade-card card-amber active" id="cardLudo" data-index="0">
+                        <div class="card-glow-overlay"></div>
+                        <div class="card-header-row">
+                            <span class="card-module-pill amber-pill">CLASSIC BATTLE</span>
+                            <span class="card-art-icon amber-icon">👑</span>
+                        </div>
+                        <h2 class="arcade-card-title amber-title">LUDO CLASSIC</h2>
+                        <p class="arcade-card-desc">The King of Board Games with Safe Stars, Token Captures & 2v2 Teams</p>
+                        
+                        <div class="player-count-box">
+                            <label for="ludoPlayerCount" class="selector-label">
+                                <span class="selector-icon">👥</span> PLAYERS
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="ludoPlayerCount" class="glass-select-sm">
+                                    <option value="2">2 Players</option>
+                                    <option value="3">3 Players</option>
+                                    <option value="4" selected>4 Players</option>
+                                    <option value="2v2">2v2 (2 Teams)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="game-card-actions">
+                            <button class="arcade-pill-play-btn pvp-menu-btn amber-btn" id="startLudoPvP">
+                                <span class="btn-play-icon">▶</span>
+                                <span class="btn-text">PLAY LUDO</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn ai-menu-btn" id="startLudoAI">
+                                <span class="btn-ai-icon">🤖</span>
+                                <span class="btn-text">vs COMPUTER</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn online-card-btn" id="startLudoOnline" type="button">
+                                <span class="btn-ai-icon">🌐</span>
+                                <span class="btn-text">ONLINE</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: INDIAN LUDO -->
+                    <div class="game-card arcade-card card-purple" id="cardBottleneck" data-index="1">
+                        <div class="card-glow-overlay"></div>
+                        <div class="card-header-row">
+                            <span class="card-module-pill purple-pill">TRADITIONAL 5x5</span>
+                            <span class="card-art-icon purple-icon">🎲</span>
+                        </div>
+                        <h2 class="arcade-card-title purple-title">INDIAN LUDO</h2>
+                        <p class="arcade-card-desc">Traditional 5x5 Board Game with Custom Dice (1,2,3,4,8) & Cut-to-Enter Rules</p>
+                        
+                        <div class="player-count-box">
+                            <label for="bottleneckPlayerCount" class="selector-label">
+                                <span class="selector-icon">👥</span> PLAYERS
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="bottleneckPlayerCount" class="glass-select-sm">
+                                    <option value="2">2 Players</option>
+                                    <option value="3">3 Players</option>
+                                    <option value="4" selected>4 Players</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="game-card-actions">
+                            <button class="arcade-pill-play-btn pvp-menu-btn purple-btn" id="startBottleneckPvP">
+                                <span class="btn-play-icon">▶</span>
+                                <span class="btn-text">PLAY GAME</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn ai-menu-btn" id="startBottleneckAI">
+                                <span class="btn-ai-icon">🤖</span>
+                                <span class="btn-text">vs COMPUTER</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn online-card-btn" id="startBottleneckOnline" type="button">
+                                <span class="btn-ai-icon">🌐</span>
+                                <span class="btn-text">ONLINE</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: CARROM -->
+                    <div class="game-card arcade-card card-amber" id="cardCarrom" data-index="2">
+                        <div class="card-glow-overlay"></div>
+                        <div class="card-header-row">
+                            <span class="card-module-pill amber-pill">TABLETOP CLASSIC</span>
+                            <span class="card-art-icon amber-icon">🎯</span>
+                        </div>
+                        <h2 class="arcade-card-title amber-title">CARROM</h2>
+                        <p class="arcade-card-desc">Authentic 23-Pawn Match-the-Stack Tabletop Game (190 Total Points)</p>
+                        <div class="card-meta-chips">
+                            <span class="meta-chip">⚪ 10 • ⚫ 5 • 👑 25</span>
+                            <span class="meta-chip">📜 Match the Stack</span>
+                        </div>
+                        <div class="game-card-actions">
+                            <button class="arcade-pill-play-btn pvp-menu-btn amber-btn" id="startCarromPvP">
+                                <span class="btn-play-icon">▶</span>
+                                <span class="btn-text">PLAY LOCAL</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn ai-menu-btn" id="startCarromAI">
+                                <span class="btn-ai-icon">🤖</span>
+                                <span class="btn-text">vs COMPUTER</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn online-card-btn" id="startCarromOnline" type="button">
+                                <span class="btn-ai-icon">🌐</span>
+                                <span class="btn-text">ONLINE (2P)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: ALIGNMENT -->
+                    <div class="game-card arcade-card card-cyan" id="cardAlignment" data-index="3">
+                        <div class="card-glow-overlay"></div>
+                        <div class="card-header-row">
+                            <span class="card-module-pill cyan-pill">STRATEGY 1v1</span>
+                            <span class="card-art-icon cyan-icon">⚡</span>
+                        </div>
+                        <h2 class="arcade-card-title cyan-title">ALIGNMENT</h2>
+                        <p class="arcade-card-desc">3-in-a-Row Tactical Placement & Sliding Strategy Board Game</p>
+                        <div class="card-meta-chips">
+                            <span class="meta-chip">♟️ 2 Players</span>
+                            <span class="meta-chip">⏱️ Fast 3-in-Row</span>
+                        </div>
+                        <div class="game-card-actions">
+                            <button class="arcade-pill-play-btn pvp-menu-btn cyan-btn" id="startAlignmentPvP">
+                                <span class="btn-play-icon">▶</span>
+                                <span class="btn-text">PLAY LOCAL</span>
+                            </button>
+                            <button class="arcade-pill-sub-btn ai-menu-btn" id="startAlignmentAI">
+                                <span class="btn-ai-icon">🤖</span>
+                                <span class="btn-text">vs COMPUTER</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Navigation Dots -->
+                <div class="arcade-slider-dots" id="arcadeSliderDots">
+                    <button class="slider-dot active" data-index="0" aria-label="Go to Ludo"></button>
+                    <button class="slider-dot" data-index="1" aria-label="Go to Indian Ludo"></button>
+                    <button class="slider-dot" data-index="2" aria-label="Go to Carrom"></button>
+                    <button class="slider-dot" data-index="3" aria-label="Go to Alignment"></button>
+                </div>
+            </div>
+
+            <!-- Footer Controls Bar -->
+            <div class="landing-footer-controls">
+                <button id="openOnlineModalBtn" class="glass-btn action-btn footer-pill-btn online-entry-btn">
+                    <span class="btn-icon">🌐</span>
+                    <span class="footer-btn-text">Play Online</span>
+                </button>
+                <button id="landingRulesBtn" class="glass-btn action-btn footer-pill-btn">
+                    <span class="btn-icon">📖</span>
+                    <span class="footer-btn-text">Rules & Guide</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game App Container -->
+    <div class="app-container hidden" id="mainAppContainer">
+        <!-- Top Banner Ad Reserved Container -->
+        <div id="topAdBannerSlot" class="top-ad-banner-slot">
+            <div id="gameTestAdBanner" class="test-ad-banner" role="region" aria-label="Top Game Test Banner Ad">
+                <span class="test-ad-badge">TEST AD</span>
+                <div class="test-ad-copy" id="gameTestAdTap">
+                    <span class="test-ad-title">Simulated Banner • 320×50</span>
+                    <span class="test-ad-sub">Tap to test ad click</span>
+                </div>
+                <button type="button" class="test-ad-dismiss" id="gameTestAdCloseBtn" aria-label="Hide game test banner">&times;</button>
+            </div>
+        </div>
+
+        <!-- Top Navigation / App Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <button id="homeBtn" class="glass-btn icon-btn" title="Main Menu" aria-label="Main Menu" onclick="window.openGamePauseModal && window.openGamePauseModal(event)">
+                    <span class="icon">🏠</span>
+                </button>
+                <h1 id="activeGameTitle">ALIGNMENT</h1>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Sound Toggle -->
+                <button id="soundBtn" class="glass-btn icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+                    <span class="icon">🔊</span>
+                </button>
+
+                <!-- How to Play / Rules -->
+                <button id="rulesBtn" class="glass-btn icon-btn" title="How to Play" aria-label="How to Play">
+                    <span class="icon">❓</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- In-Game Online Multiplayer Status Bar -->
+        <div id="onlineStatusBar" class="online-status-bar hidden">
+            <div class="online-status-left">
+                <span id="onlineConnDot" class="online-dot connected"></span>
+                <span id="onlineHudText" class="online-hud-text">Room: ------ • YOU</span>
+            </div>
+            <div class="online-emoji-bar">
+                <button class="online-emoji-btn" data-emoji="🎉" type="button">🎉</button>
+                <button class="online-emoji-btn" data-emoji="😂" type="button">😂</button>
+                <button class="online-emoji-btn" data-emoji="🎯" type="button">🎯</button>
+                <button class="online-emoji-btn" data-emoji="🔥" type="button">🔥</button>
+            </div>
+        </div>
+        <div id="onlineEmojiToast" class="online-emoji-toast hidden"></div>
+
+        <!-- View 1: Alignment Game Dashboard -->
+        <main class="game-dashboard" id="alignmentGameView">
+            <section class="board-container-section">
+                <!-- Turn Banner -->
+                <div id="turnBanner" class="turn-banner p1-turn">
+                    <span id="turnText">PLAYER 1'S TURN</span>
+                </div>
+
+                <!-- SVG Board Container -->
+                <div class="board-wrapper" id="boardWrapper">
+                    <svg id="boardSvg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- Outer Border Frame -->
+                        <rect x="60" y="60" width="380" height="380" class="svg-board-frame" rx="16" />
+
+                        <!-- Internal Connecting Lines -->
+                        <line x1="70" y1="70" x2="430" y2="70" class="svg-line" id="line-h-top" />
+                        <line x1="70" y1="250" x2="430" y2="250" class="svg-line" id="line-h-mid" />
+                        <line x1="70" y1="430" x2="430" y2="430" class="svg-line" id="line-h-bot" />
+
+                        <line x1="70" y1="70" x2="70" y2="430" class="svg-line" id="line-v-left" />
+                        <line x1="250" y1="70" x2="250" y2="430" class="svg-line" id="line-v-mid" />
+                        <line x1="430" y1="70" x2="430" y2="430" class="svg-line" id="line-v-right" />
+
+                        <line x1="70" y1="70" x2="430" y2="430" class="svg-line" id="line-d-main" />
+                        <line x1="430" y1="70" x2="70" y2="430" class="svg-line" id="line-d-anti" />
+
+                        <line x1="0" y1="0" x2="0" y2="0" class="svg-win-ray hidden" id="winRay" />
+                        <g id="svgMoveRays"></g>
+                    </svg>
+
+                    <!-- Interactive HTML Board Nodes (0 to 8) -->
+                    <div id="boardNodes" class="nodes-grid">
+                        <button class="board-node" data-index="0" style="left: 14%; top: 14%;" aria-label="Top Left Node"></button>
+                        <button class="board-node" data-index="1" style="left: 50%; top: 14%;" aria-label="Top Center Node"></button>
+                        <button class="board-node" data-index="2" style="left: 86%; top: 14%;" aria-label="Top Right Node"></button>
+                        <button class="board-node" data-index="3" style="left: 14%; top: 50%;" aria-label="Middle Left Node"></button>
+                        <button class="board-node node-center" data-index="4" style="left: 50%; top: 50%;" aria-label="Center Middle Intersection Node"></button>
+                        <button class="board-node" data-index="5" style="left: 86%; top: 50%;" aria-label="Middle Right Node"></button>
+                        <button class="board-node" data-index="6" style="left: 14%; top: 86%;" aria-label="Bottom Left Node"></button>
+                        <button class="board-node" data-index="7" style="left: 50%; top: 86%;" aria-label="Bottom Center Node"></button>
+                        <button class="board-node" data-index="8" style="left: 86%; top: 86%;" aria-label="Bottom Right Node"></button>
+                    </div>
+
+                    <div id="tokensContainer" class="tokens-layer"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- View 2: Bottleneck Race Game Dashboard -->
+        <main class="game-dashboard bottleneck-dashboard hidden" id="bottleneckGameView">
+            <div class="bottleneck-arena-container">
+                <!-- Turn Banner Above Top Corners -->
+                <div id="bottleneckTurnBanner" class="turn-banner p1-turn">
+                    <span id="bottleneckTurnText">P1 (Cyan)'S TURN - ROLL DIE!</span>
+                </div>
+
+                <!-- Top Players Row (Top-Left: P4 Purple, Top-Right: P3 Green) -->
+                <div class="bottleneck-players-row top-row">
+                    <!-- Top-Left Corner: P4 (Purple) -->
+                    <div id="btCorner_4" class="bt-corner-zone corner-purple p4-zone">
+                        <span id="btName_4" class="corner-name">P4</span>
+                        <div class="corner-dice-wrapper">
+                            <button id="btDiceBtn_4" class="bt-corner-dice purple-dice" title="Roll Dice">
+                                <span class="dice-val" id="btDiceVal_4">🎲</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Top-Right Corner: P3 (Green) -->
+                    <div id="btCorner_3" class="bt-corner-zone corner-green p3-zone">
+                        <div class="corner-dice-wrapper">
+                            <button id="btDiceBtn_3" class="bt-corner-dice green-dice" title="Roll Dice">
+                                <span class="dice-val" id="btDiceVal_3">🎲</span>
+                            </button>
+                        </div>
+                        <span id="btName_3" class="corner-name">P3</span>
+                    </div>
+                </div>
+
+                <!-- Center Arena: Square 5x5 Bottleneck Board -->
+                <div class="bottleneck-board-center-wrapper">
+                    <div class="board-wrapper bottleneck-board-frame" id="bottleneckBoardWrapper">
+                        <svg id="bottleneckSvg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+                            <defs>
+                                <!-- Rich Polished Mahogany / Royal Maroon Board Radial Gradient -->
+                                <radialGradient id="btWoodGrad" cx="50%" cy="50%" r="70%">
+                                    <stop offset="0%" stop-color="#3b111c" />
+                                    <stop offset="50%" stop-color="#2a0a13" />
+                                    <stop offset="85%" stop-color="#1b050c" />
+                                    <stop offset="100%" stop-color="#0f0206" />
+                                </radialGradient>
+
+                                <!-- Metallic Lustrous Gold Gradient -->
+                                <linearGradient id="btGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff2a3" />
+                                    <stop offset="25%" stop-color="#e6be44" />
+                                    <stop offset="50%" stop-color="#caa035" />
+                                    <stop offset="75%" stop-color="#e6be44" />
+                                    <stop offset="100%" stop-color="#996a1a" />
+                                </linearGradient>
+
+                                <!-- Deep Royal Crimson Outer Tile Gradient -->
+                                <linearGradient id="btCellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#36101a" />
+                                    <stop offset="100%" stop-color="#22070e" />
+                                </linearGradient>
+
+                                <!-- Sacred Inner Sanctuary Warm Amber-Maroon Gradient -->
+                                <radialGradient id="btInnerSanctuaryGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#4d1b27" />
+                                    <stop offset="60%" stop-color="#3a111c" />
+                                    <stop offset="100%" stop-color="#280912" />
+                                </radialGradient>
+
+                                <!-- Sacred Inner Cell Gradient -->
+                                <linearGradient id="btInnerCellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#441722" />
+                                    <stop offset="100%" stop-color="#2c0c15" />
+                                </linearGradient>
+
+                                <!-- Center Goal Gold & Velvet Gradient -->
+                                <radialGradient id="btCenterGoalGrad" cx="50%" cy="50%" r="55%">
+                                    <stop offset="0%" stop-color="#6b1d2e" />
+                                    <stop offset="45%" stop-color="#45101d" />
+                                    <stop offset="85%" stop-color="#2a0811" />
+                                    <stop offset="100%" stop-color="#190409" />
+                                </radialGradient>
+
+                                <!-- Base X Player Jewel-Tone Gradients -->
+                                <radialGradient id="p1BaseGrad" cx="50%" cy="50%" r="60%">
+                                    <stop offset="0%" stop-color="#0f3448" />
+                                    <stop offset="70%" stop-color="#081d29" />
+                                    <stop offset="100%" stop-color="#040e14" />
+                                </radialGradient>
+
+                                <radialGradient id="p2BaseGrad" cx="50%" cy="50%" r="60%">
+                                    <stop offset="0%" stop-color="#4a121e" />
+                                    <stop offset="70%" stop-color="#2b0810" />
+                                    <stop offset="100%" stop-color="#140206" />
+                                </radialGradient>
+
+                                <radialGradient id="p3BaseGrad" cx="50%" cy="50%" r="60%">
+                                    <stop offset="0%" stop-color="#103b29" />
+                                    <stop offset="70%" stop-color="#082217" />
+                                    <stop offset="100%" stop-color="#03100a" />
+                                </radialGradient>
+
+                                <radialGradient id="p4BaseGrad" cx="50%" cy="50%" r="60%">
+                                    <stop offset="0%" stop-color="#361546" />
+                                    <stop offset="70%" stop-color="#200a2b" />
+                                    <stop offset="100%" stop-color="#0e0314" />
+                                </radialGradient>
+
+                                <!-- Center Diamond Star Gradient -->
+                                <linearGradient id="btCenterDiamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffd700" />
+                                    <stop offset="50%" stop-color="#b8860b" />
+                                    <stop offset="100%" stop-color="#daa520" />
+                                </linearGradient>
+
+                                <!-- Corner Filigree Ornament Symbol -->
+                                <g id="btCornerFiligree">
+                                    <path d="M 0,0 L 26,0 C 20,8 14,14 14,20 C 14,26 18,30 22,32 L 0,32 Z" fill="url(#btGoldGrad)" opacity="0.85" />
+                                    <circle cx="7" cy="7" r="2.5" fill="#fff2a3" />
+                                    <path d="M 0,0 L 36,0 C 24,12 12,24 0,36 Z" fill="none" stroke="url(#btGoldGrad)" stroke-width="1.2" opacity="0.9" />
+                                </g>
+                            </defs>
+
+                            <!-- Outer Royal Wood Board Frame -->
+                            <rect x="15" y="15" width="470" height="470" rx="18" fill="url(#btWoodGrad)" stroke="url(#btGoldGrad)" stroke-width="5" />
+                            <rect x="23" y="23" width="454" height="454" rx="12" fill="none" stroke="url(#btGoldGrad)" stroke-width="1.2" stroke-dasharray="6 3" opacity="0.55" />
+
+                            <!-- 4 Corner Filigree Inlays -->
+                            <use href="#btCornerFiligree" transform="translate(24, 24)" />
+                            <use href="#btCornerFiligree" transform="translate(476, 24) scale(-1, 1)" />
+                            <use href="#btCornerFiligree" transform="translate(476, 476) scale(-1, -1)" />
+                            <use href="#btCornerFiligree" transform="translate(24, 476) scale(1, -1)" />
+
+                            <!-- Inner Sanctuary Backdrop (3x3 Inner Ring & Goal) -->
+                            <rect x="130" y="130" width="240" height="240" rx="8" fill="url(#btInnerSanctuaryGrad)" stroke="url(#btGoldGrad)" stroke-width="2.5" />
+
+                            <!-- 8 Outer Regular Cells (Background Tiles) -->
+                            <rect x="50" y="50" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="130" y="50" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="370" y="50" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="370" y="130" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="50" y="290" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="50" y="370" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="290" y="370" width="80" height="80" class="bt-cell-tile" />
+                            <rect x="370" y="370" width="80" height="80" class="bt-cell-tile" />
+
+                            <!-- 8 Inner Sanctuary Track Cells -->
+                            <rect x="130" y="130" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="210" y="130" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="290" y="130" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="130" y="210" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="290" y="210" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="130" y="290" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="210" y="290" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+                            <rect x="290" y="290" width="80" height="80" class="bt-cell-tile bt-inner-cell" />
+
+                            <!-- 5x5 Grid Boundary & Interior Grid Mesh Lines -->
+                            <rect x="50" y="50" width="400" height="400" class="svg-line" fill="none" />
+                            <line x1="50" y1="130" x2="450" y2="130" class="svg-line" />
+                            <line x1="50" y1="210" x2="450" y2="210" class="svg-line" />
+                            <line x1="50" y1="290" x2="450" y2="290" class="svg-line" />
+                            <line x1="50" y1="370" x2="450" y2="370" class="svg-line" />
+                            <line x1="130" y1="50" x2="130" y2="450" class="svg-line" />
+                            <line x1="210" y1="50" x2="210" y2="450" class="svg-line" />
+                            <line x1="290" y1="50" x2="290" y2="450" class="svg-line" />
+                            <line x1="370" y1="50" x2="370" y2="450" class="svg-line" />
+
+                            <!-- 4 Outside "X" Starting Base Boxes (Mid-Edges - Safe Zones with Chowka Bara Quadrants) -->
+                            <!-- P3 Top-Middle Base (2,0) -->
+                            <g id="p3BaseGroup">
+                                <rect x="210" y="50" width="80" height="80" class="base-box p3-base-box" />
+                                <polygon points="250,90 220,50 280,50" class="x-triangle" />
+                                <polygon points="250,90 220,130 280,130" class="x-triangle" />
+                                <polygon points="250,90 210,60 210,120" class="x-triangle" />
+                                <polygon points="250,90 290,60 290,120" class="x-triangle" />
+                                <line x1="210" y1="50" x2="290" y2="130" class="svg-line p3-x-line" />
+                                <line x1="290" y1="50" x2="210" y2="130" class="svg-line p3-x-line" />
+                                <circle cx="250" cy="90" r="3.5" fill="#ffd700" />
+                            </g>
+
+                            <!-- P1 Bottom-Middle Base (2,4) -->
+                            <g id="p1BaseGroup">
+                                <rect x="210" y="370" width="80" height="80" class="base-box p1-base-box" />
+                                <polygon points="250,410 220,370 280,370" class="x-triangle" />
+                                <polygon points="250,410 220,450 280,450" class="x-triangle" />
+                                <polygon points="250,410 210,380 210,440" class="x-triangle" />
+                                <polygon points="250,410 290,380 290,440" class="x-triangle" />
+                                <line x1="210" y1="370" x2="290" y2="450" class="svg-line p1-x-line" />
+                                <line x1="290" y1="370" x2="210" y2="450" class="svg-line p1-x-line" />
+                                <circle cx="250" cy="410" r="3.5" fill="#ffd700" />
+                            </g>
+
+                            <!-- P2 Right-Middle Base (4,2) -->
+                            <g id="p2BaseGroup">
+                                <rect x="370" y="210" width="80" height="80" class="base-box p2-base-box" />
+                                <polygon points="410,250 380,210 440,210" class="x-triangle" />
+                                <polygon points="410,250 380,290 440,290" class="x-triangle" />
+                                <polygon points="410,250 370,220 370,280" class="x-triangle" />
+                                <polygon points="410,250 450,220 450,280" class="x-triangle" />
+                                <line x1="370" y1="210" x2="450" y2="290" class="svg-line p2-x-line" />
+                                <line x1="450" y1="210" x2="370" y2="290" class="svg-line p2-x-line" />
+                                <circle cx="410" cy="250" r="3.5" fill="#ffd700" />
+                            </g>
+
+                            <!-- P4 Left-Middle Base (0,2) -->
+                            <g id="p4BaseGroup">
+                                <rect x="50" y="210" width="80" height="80" class="base-box p4-base-box" />
+                                <polygon points="90,250 60,210 120,210" class="x-triangle" />
+                                <polygon points="90,250 60,290 120,290" class="x-triangle" />
+                                <polygon points="90,250 50,220 50,280" class="x-triangle" />
+                                <polygon points="90,250 130,220 130,280" class="x-triangle" />
+                                <line x1="50" y1="210" x2="130" y2="290" class="svg-line p4-x-line" />
+                                <line x1="130" y1="210" x2="50" y2="290" class="svg-line p4-x-line" />
+                                <circle cx="90" cy="250" r="3.5" fill="#ffd700" />
+                            </g>
+
+                            <!-- 1 Center "X" Char Koni Palace (Winning Goal Box 2,2) -->
+                            <g id="centerWinGroup">
+                                <rect x="210" y="210" width="80" height="80" class="center-win-box" />
+                                <polygon points="250,218 282,250 250,282 218,250" fill="url(#btCenterDiamondGrad)" stroke="url(#btGoldGrad)" stroke-width="2" opacity="0.35" />
+                                <line x1="210" y1="210" x2="290" y2="290" class="svg-line center-x-line" />
+                                <line x1="290" y1="210" x2="210" y2="290" class="svg-line center-x-line" />
+                                <circle cx="250" cy="250" r="5" fill="#ffd700" filter="drop-shadow(0 0 5px #ffd700)" />
+                                <text x="250" y="238" class="center-win-crown">👑</text>
+                                <text x="250" y="268" class="center-win-title">WIN X</text>
+                            </g>
+
+                            <!-- 4 WAIT Boxes in Outer Track (Right before Base X), Entry Arrows & Locked/Unlocked Gates -->
+                            <!-- P1 WAIT Box: (1,4) [x=130, y=370] -> Turn UP into (1,3) -->
+                            <g id="p1WaitGroup">
+                                <rect x="130" y="370" width="80" height="80" class="wait-zone-box p1-wait" id="p1WaitBox" />
+                                <text x="170" y="390" class="wait-text">WAIT</text>
+                                <text x="170" y="410" class="entry-arrow">▲</text>
+                                <text x="170" y="430" id="p1GateIcon" class="gate-icon gate-locked">🔒</text>
+                            </g>
+
+                            <!-- P2 WAIT Box: (4,3) [x=370, y=290] -> Turn LEFT into (3,3) -->
+                            <g id="p2WaitGroup">
+                                <rect x="370" y="290" width="80" height="80" class="wait-zone-box p2-wait" id="p2WaitBox" />
+                                <text x="410" y="310" class="wait-text">WAIT</text>
+                                <text x="410" y="330" class="entry-arrow">◀</text>
+                                <text x="410" y="350" id="p2GateIcon" class="gate-icon gate-locked">🔒</text>
+                            </g>
+
+                            <!-- P3 WAIT Box: (3,0) [x=290, y=50] -> Turn DOWN into (3,1) -->
+                            <g id="p3WaitGroup">
+                                <rect x="290" y="50" width="80" height="80" class="wait-zone-box p3-wait" id="p3WaitBox" />
+                                <text x="330" y="70" class="wait-text">WAIT</text>
+                                <text x="330" y="90" class="entry-arrow">▼</text>
+                                <text x="330" y="110" id="p3GateIcon" class="gate-icon gate-locked">🔒</text>
+                            </g>
+
+                            <!-- P4 WAIT Box: (0,1) [x=50, y=130] -> Turn RIGHT into (1,1) -->
+                            <g id="p4WaitGroup">
+                                <rect x="50" y="130" width="80" height="80" class="wait-zone-box p4-wait" id="p4WaitBox" />
+                                <text x="90" y="150" class="wait-text">WAIT</text>
+                                <text x="90" y="170" class="entry-arrow">▶</text>
+                                <text x="90" y="190" id="p4GateIcon" class="gate-icon gate-locked">🔒</text>
+                            </g>
+                        </svg>
+
+                        <div id="bottleneckTokensLayer" class="tokens-layer"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Players Row (Bottom-Left: P1 Cyan, Bottom-Right: P2 Amber/Red) -->
+                <div class="bottleneck-players-row bottom-row">
+                    <!-- Bottom-Left Corner: P1 (Cyan) -->
+                    <div id="btCorner_1" class="bt-corner-zone corner-cyan p1-zone">
+                        <span id="btName_1" class="corner-name">P1</span>
+                        <div class="corner-dice-wrapper">
+                            <button id="btDiceBtn_1" class="bt-corner-dice cyan-dice" title="Roll Dice">
+                                <span class="dice-val" id="btDiceVal_1">🎲</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Corner: P2 (Amber) -->
+                    <div id="btCorner_2" class="bt-corner-zone corner-amber p2-zone">
+                        <div class="corner-dice-wrapper">
+                            <button id="btDiceBtn_2" class="bt-corner-dice amber-dice" title="Roll Dice">
+                                <span class="dice-val" id="btDiceVal_2">🎲</span>
+                            </button>
+                        </div>
+                        <span id="btName_2" class="corner-name">P2</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 3: Ludo Classic Game Dashboard -->
+        <main class="game-dashboard ludo-mobile-dashboard hidden" id="ludoGameView">
+            <div class="ludo-arena-container">
+                <!-- Top Corner Players Row (P2 Red: Top-Left, P3 Green: Top-Right) -->
+                <div class="ludo-players-row top-row">
+                    <!-- Player 2 (Red - Top Left) -->
+                    <div id="ludoCorner_2" class="ludo-corner-zone corner-red p2-zone">
+                        <span id="ludoName_2" class="corner-name">P2</span>
+                        <div class="corner-dice-wrapper">
+                            <button id="ludoDiceBtn_2" class="ludo-corner-dice red-dice" title="Roll Dice">
+                                <span class="dice-val" id="ludoDiceVal_2">🎲</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Player 3 (Green - Top Right) -->
+                    <div id="ludoCorner_3" class="ludo-corner-zone corner-green p3-zone">
+                        <div class="corner-dice-wrapper">
+                            <button id="ludoDiceBtn_3" class="ludo-corner-dice green-dice" title="Roll Dice">
+                                <span class="dice-val" id="ludoDiceVal_3">🎲</span>
+                            </button>
+                        </div>
+                        <span id="ludoName_3" class="corner-name">P3</span>
+                    </div>
+                </div>
+
+                <!-- Center Arena: Square Ludo Board -->
+                <div class="ludo-board-center-wrapper">
+                    <div class="board-wrapper ludo-board-frame" id="ludoBoardWrapper">
+                        <svg id="ludoBoardSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+                            <!-- Rendered by js/ui.js -->
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Bottom Corner Players Row (P1 Blue: Bottom-Left, P4 Yellow: Bottom-Right) -->
+                <div class="ludo-players-row bottom-row">
+                    <!-- Player 1 (Blue - Bottom Left) -->
+                    <div id="ludoCorner_1" class="ludo-corner-zone corner-blue p1-zone">
+                        <span id="ludoName_1" class="corner-name">P1</span>
+                        <div class="corner-dice-wrapper">
+                            <button id="ludoDiceBtn_1" class="ludo-corner-dice blue-dice" title="Roll Dice">
+                                <span class="dice-val" id="ludoDiceVal_1">🎲</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Player 4 (Yellow - Bottom Right) -->
+                    <div id="ludoCorner_4" class="ludo-corner-zone corner-yellow p4-zone">
+                        <div class="corner-dice-wrapper">
+                            <button id="ludoDiceBtn_4" class="ludo-corner-dice yellow-dice" title="Roll Dice">
+                                <span class="dice-val" id="ludoDiceVal_4">🎲</span>
+                            </button>
+                        </div>
+                        <span id="ludoName_4" class="corner-name">P4</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 4: Carrom Pool Mobile Table Dashboard -->
+        <main class="game-dashboard carrom-dashboard hidden" id="carromGameView">
+            <div class="carrom-arena-container">
+                <!-- Warm Wood & Gold Match Header -->
+                <div class="carrom-match-header" id="carromMatchHeader">
+                    <!-- Player 1 Profile Card -->
+                    <div class="carrom-player-card p1-card active" id="carromP1Card">
+                        <div class="avatar-ring-container">
+                            <svg class="timer-ring-svg" viewBox="0 0 54 54">
+                                <circle class="timer-ring-bg" cx="27" cy="27" r="23" />
+                                <circle class="timer-ring-fill p1-timer" id="carromP1TimerFill" cx="27" cy="27" r="23" />
+                            </svg>
+                            <div class="player-avatar-circle p1-avatar">
+                                <span>👤</span>
+                            </div>
+                        </div>
+                        <div class="player-info-box">
+                            <span class="player-name-label" id="carromP1Name">YOU</span>
+                            <span class="carrom-color-badge hidden" id="carromP1ColorBadge">⚪ WHITE</span>
+                            <div class="carrom-stats-rows">
+                                <div class="disc-count-pill p1-discs" id="carromP1ScorePill" title="Points Pocketed this Round">
+                                    <span class="disc-dot">🎯</span>
+                                    <span class="disc-count-val" id="carromP1Score">0 pts</span>
+                                </div>
+                                <div class="bank-pill p1-bank-pill" id="carromP1BankPill" title="Safe Banked Points">
+                                    <span class="bank-icon">🏦</span>
+                                    <span class="bank-val" id="carromP1Bank">Safe: 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Central Match Status & Queen Indicator Badge -->
+                    <div class="carrom-match-badge" id="carromMatchBadge">
+                        <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                            <span class="carrom-round-pill" id="carromRoundPill">ROUND 1</span>
+                            <span class="carrom-meta-pill" id="carromRuleVariantPill">🎯 ANY PAWN</span>
+                        </div>
+                        <div class="carrom-queen-indicator" id="carromQueenStatus">
+                            👑 QUEEN (25): ON BOARD
+                        </div>
+                        <div class="carrom-color-assignment-pill" id="carromBoardStake">
+                            STAKE: 190 PTS
+                        </div>
+                    </div>
+
+                    <!-- Player 2 / AI Profile Card -->
+                    <div class="carrom-player-card p2-card" id="carromP2Card">
+                        <div class="player-info-box text-right">
+                            <span class="player-name-label" id="carromP2Name">BOT</span>
+                            <span class="carrom-color-badge hidden" id="carromP2ColorBadge">⚫ BLACK</span>
+                            <div class="carrom-stats-rows">
+                                <div class="disc-count-pill p2-discs" id="carromP2ScorePill" title="Points Pocketed this Round">
+                                    <span class="disc-count-val" id="carromP2Score">0 pts</span>
+                                    <span class="disc-dot">🎯</span>
+                                </div>
+                                <div class="bank-pill p2-bank-pill" id="carromP2BankPill" title="Safe Banked Points">
+                                    <span class="bank-val" id="carromP2Bank">Safe: 0</span>
+                                    <span class="bank-icon">🏦</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="avatar-ring-container">
+                            <svg class="timer-ring-svg" viewBox="0 0 54 54">
+                                <circle class="timer-ring-bg" cx="27" cy="27" r="23" />
+                                <circle class="timer-ring-fill p2-timer" id="carromP2TimerFill" cx="27" cy="27" r="23" />
+                            </svg>
+                            <div class="player-avatar-circle p2-avatar">
+                                <span id="carromP2AvatarIcon">🤖</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turn Status Sub-Banner -->
+                <div class="carrom-turn-sub-banner" id="carromTurnBanner">
+                    <span id="carromTurnText">PLAYER 1'S TURN • ⚪=10, ⚫=5, 👑=25 (COVER)</span>
+                </div>
+
+                <!-- Player 2 Top Slider (Carrom Pool Wooden Bar with Striker Puck Knob) -->
+                <div class="carrom-slider-section top-slider-section inactive" id="carromP2SliderSection">
+                    <div class="carrom-pool-slider-bar">
+                        <div class="slider-bar-end left-end"></div>
+                        <input type="range" id="carromP2PositionSlider" min="150" max="450" value="300" class="carrom-pool-range-slider" aria-label="Player 2 Striker Slider" />
+                        <div class="slider-bar-end right-end"></div>
+                    </div>
+                </div>
+
+                <!-- Carrom Canvas Board Container (Slingshot Drag Striker to Aim & Set Power • Release to Shoot!) -->
+                <div class="carrom-board-wrapper" id="carromBoardWrapper">
+                    <canvas id="carromCanvas" width="600" height="600"></canvas>
+                </div>
+
+                <!-- Player 1 Bottom Slider (Carrom Pool Wooden Bar with Striker Puck Knob) -->
+                <div class="carrom-slider-section bottom-slider-section active" id="carromP1SliderSection">
+                    <div class="carrom-pool-slider-bar">
+                        <div class="slider-bar-end left-end"></div>
+                        <input type="range" id="carromPositionSlider" min="150" max="450" value="300" class="carrom-pool-range-slider" aria-label="Player 1 Striker Slider" />
+                        <div class="slider-bar-end right-end"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Bar: Center Slingshot Instruction Hint -->
+                <div class="carrom-bottom-bar" style="justify-content: center;">
+                    <div class="carrom-slingshot-hint" id="carromSlingshotHint">
+                        <span>🎯 ⚪ White=10 • ⚫ Black=5 • 👑 Queen=25 (Must Cover)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Paper Carrom Rule Mode Selection Modal (Freestyle vs Color Lock) -->
+    <div id="carromModeSelectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="carromModeSelectTitle">
+        <div class="modal-card carrom-mode-card">
+            <div class="modal-header" style="justify-content: center; position: relative;">
+                <h2 id="carromModeSelectTitle" style="color: #ffd700; font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;">CHOOSE CARROM RULE</h2>
+                <button id="carromModeCloseBtn" class="close-btn" style="position: absolute; right: 0; top: 0;" aria-label="Close">&times;</button>
+            </div>
+            <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.84rem; text-align: center; margin: 0.4rem 0 1.1rem 0;">Select how pawns are pocketed and scored:</p>
+            <div class="carrom-mode-options">
+                <!-- Option 1: Any Pawn (Freestyle) -->
+                <button class="carrom-mode-option-btn active" id="carromModeFreestyleBtn" type="button">
+                    <div class="option-header-row">
+                        <span class="option-icon">🎯</span>
+                        <div class="option-title-col">
+                            <span class="option-title">ANY PAWN (FREESTYLE)</span>
+                            <span class="option-tag">OPEN PLAY</span>
+                        </div>
+                    </div>
+                    <p class="option-desc">Any player can pocket any pawn on the board (⚪=10, ⚫=5, 👑=25). Pocketing any pawn grants a bonus turn.</p>
+                </button>
+
+                <!-- Option 2: First-Pocket Color Lock -->
+                <button class="carrom-mode-option-btn" id="carromModeColorLockBtn" type="button">
+                    <div class="option-header-row">
+                        <span class="option-icon">⚪⚫</span>
+                        <div class="option-title-col">
+                            <span class="option-title">FIRST-POCKET COLOR LOCK</span>
+                            <span class="option-tag color-lock-tag">ASSIGNED COLOR</span>
+                        </div>
+                    </div>
+                    <p class="option-desc">First regular pawn pocketed locks your color! 1 Pawn = 1 Pt. Pocket an own pawn before Queen, cover Queen with own pawn, & clear all your pawns first to win!</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paper Carrom Round Summary Modal (Match-the-Stack) -->
+    <div id="carromRoundModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="carromRoundModalTitle">
+        <div class="modal-card carrom-round-card">
+            <div class="round-card-icon">📜</div>
+            <h2 id="carromRoundModalTitle" class="win-title" style="color: #ffd700;">ROUND 1 COMPLETE</h2>
+            <div class="round-summary-content" id="carromRoundModalBody">
+                <!-- Dynamically populated Match-the-Stack summary -->
+            </div>
+            <div class="win-actions" style="margin-top: 1rem;">
+                <button id="carromNextRoundBtn" class="arcade-pill-play-btn amber-btn" style="width: 100%; justify-content: center;">
+                    <span class="btn-play-icon">▶</span>
+                    <span class="btn-text" id="carromNextRoundBtnText">PLAY NEXT ROUND</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Celebration Modal -->
+    <div id="winModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
+        <canvas id="confettiCanvas" class="modal-confetti"></canvas>
+        <div class="modal-card win-modal-card">
+            <div class="win-trophy">🏆</div>
+            <h2 id="winModalTitle" class="win-title">VICTORY!</h2>
+            <p id="winModalSub" class="win-sub">Player 1 wins the game!</p>
+            <div class="win-actions">
+                <button id="modalPlayAgainBtn" class="glass-btn action-btn primary-action" onclick="window.playAgainCurrentGame && window.playAgainCurrentGame(event)">
+                    🔄 Play Again
+                </button>
+                <button id="modalHomeBtn" class="glass-btn action-btn" onclick="window.returnToLandingScreen && window.returnToLandingScreen(event)">
+                    🏠 Main Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Play / Rulebook Modal -->
+    <div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+        <div class="modal-card rules-modal-card">
+            <div class="modal-header">
+                <h2 id="rulesModalTitle">Game Rules & Guide</h2>
+                <button id="rulesCloseBtn" class="close-btn" aria-label="Close Rules" onclick="window.closeRulesModal && window.closeRulesModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section class="rule-section" id="ruleSection_ludo">
+                    <h4>👑 1. LUDO CLASSIC (2-4 Players)</h4>
+                    <p><strong>Goal:</strong> Race all 4 of your tokens from your Home Base into the Central Goal!</p>
+                    <ul>
+                        <li><strong>Leaving Home:</strong> You MUST roll a <strong>6</strong> to move a token out of your Base onto the Starting cell.</li>
+                        <li><strong>Bonus Roll:</strong> Rolling a <strong>6</strong>, capturing an opponent, or reaching Goal grants an extra turn!</li>
+                        <li><strong>Captures:</strong> Landing on an opponent's token on a normal track cell sends their token back to Base.</li>
+                        <li>⭐ <strong>Safe Cells:</strong> Tokens on Star cells (Starting cells & Star markers) CANNOT be captured.</li>
+                    </ul>
+                </section>
+
+                <section class="rule-section" id="ruleSection_bottleneck">
+                    <h4>🎲 2. ASHTA CHAMMA / INDIAN LUDO (Chowka Bara - 2-4 Players)</h4>
+                    <p><strong>Goal:</strong> Race all 4 of your pawns from your outer Home "X" into the central "WIN X" goal square.</p>
+                    <ul>
+                        <li>🐚 <strong>Cowrie Shells Dice:</strong> Roll 4 cowrie shells to generate move values of <strong>1, 2, 3, 4, or 8</strong>.</li>
+                        <li>⚡ <strong>Bonus Rolls:</strong> Rolling a <strong>4</strong>, rolling an <strong>8</strong>, or <strong>capturing an opponent pawn</strong> grants an immediate bonus roll!</li>
+                        <li>🔄 <strong>Outer Ring (Anti-Clockwise):</strong> Pawns travel anti-clockwise around the 16-square outer ring. <strong>Only the four starting "X" squares are Safe Zones</strong> where pawns cannot be hit.</li>
+                        <li>🚫 <strong>No Outer Pairs:</strong> Two pawns of the same player CANNOT occupy the same regular outer square (stacking outside "X" squares is strictly forbidden).</li>
+                        <li>🔒 <strong>Cut-to-Enter ("WAIT" Gate):</strong> Pawns cannot circle the outer ring continuously. A pawn reaching the end of the outer loop must stop and sit in its player's designated <strong>WAIT Box (Step 15)</strong> until you capture an opponent pawn! While locked, pawns cannot overshoot Step 15, cannot stack on top of an existing waiting pawn, and cannot enter the inner ring. If no pawns can move, the turn passes to the next player!</li>
+                        <li>🌀 <strong>Inner Ring (Clockwise):</strong> Once unlocked, pawns turn inward at the entry gate and travel clockwise through the 8-square inner ring toward the central "WIN X".</li>
+                        <li>👥 <strong>Jodi (Pair) Activation & Movement:</strong>
+                            <br>• <em>Stacking:</em> Inside the 3x3 inner ring, you may land a second pawn onto a square already occupied by your own pawn.
+                            <br>• <em>Formation on "2" (Choice Prompt):</em> When two pawns are sitting on the same block and you roll a <strong>2</strong>, you can choose <strong>[2] Form Jodi</strong> (advancing both pawns 1 step forward together) or <strong>[1] Move Single</strong> (advancing 1 pawn 2 steps forward).
+                            <br>• <em>Permanent Jodi (Cannot Separate):</em> Once two pawns form a Jodi, <strong>they can NEVER separate or move individually</strong>! They are permanently bound together and cannot move on odd rolls (1, 3).
+                            <br>• <em>Moving an Active Jodi:</em> An active Jodi moves together only on <strong>even rolls (2, 4, or 8)</strong>, advancing <strong>half the rolled value</strong> (2 moves 1 step; 4 moves 2 steps; 8 moves 4 steps).
+                            <br>• <em>Jodi Combat:</em> An active Jodi <strong>cannot be captured by a single opponent pawn</strong>! Only an opponent Jodi can hit your Jodi (sending both pawns back to Home Base).
+                            <br>• <em>Winning with Jodi:</em> They must reach the central "WIN X" goal together as a Jodi to win.
+                        </li>
+                        <li>🎯 <strong>Exact Count to Win:</strong> Single pawns must roll the exact remaining steps into "WIN X". An active Jodi must roll an exact even number equal to double the remaining steps (1 step away requires 2; 2 steps requires 4; 4 steps requires 8. A Jodi 3 steps away cannot enter together and must split or adjust first).</li>
+                    </ul>
+                </section>
+
+                <section class="rule-section" id="ruleSection_alignment">
+                    <h4>🎯 3. ALIGNMENT (2 Players)</h4>
+                    <p><strong>Goal:</strong> Be the first player to form a 3-in-a-row alignment along any straight or diagonal line on the board.</p>
+                    <ul>
+                        <li><strong>Placement Phase:</strong> Players alternate placing 3 tokens onto open nodes. Aligning 3 tokens during placement wins instantly!</li>
+                        <li><strong>Movement Phase:</strong> Once all 6 tokens are placed, players alternate sliding 1 token along connected line paths to an adjacent empty node.</li>
+                        <li><strong>Stalemate / Trapping Rule:</strong> If a player has no valid adjacent moves available on their turn, they lose by being trapped!</li>
+                    </ul>
+                </section>
+
+                <section class="rule-section" id="ruleSection_carrom">
+                    <h4>🎯 4. CARROM (Match the Stack)</h4>
+                    <p><strong>Goal:</strong> Pocket pawns, match stakes, and win all 190 points worth of pawns across rounds!</p>
+                    <ul>
+                        <li>🔢 <strong>1. Pieces & Values (190 Total):</strong> 23 pawns total — 1 Red Queen (25 pts), 11 White pawns (10 pts each), 11 Black pawns (5 pts each) — plus 1 Striker.</li>
+                        <li>📐 <strong>2. Setup:</strong> Played on a square paper board with 4 corner pocket circles, 4 baselines, and a center circle. All 23 pawns are arranged tightly in the center with the Red Queen in the middle.</li>
+                        <li>🎯 <strong>3. Open Gameplay:</strong> Any player can hit and pocket any pawn (Red, White, or Black). Pocketing any pawn grants an immediate extra turn! Pawns sliding off paper return to the center circle without penalty.</li>
+                        <li>👑 <strong>4. Red Queen Rule:</strong> Can be pocketed anytime, but must be covered by pocketing any White or Black pawn on the same shot or the very next shot, or it returns to the center.</li>
+                        <li>❌ <strong>5. Fouls:</strong> Pocketing the striker ends the turn and returns 1 pocketed pawn to the center. Striker sliding off paper ends turn with no penalty.</li>
+                        <li>📜 <strong>6. Match-the-Stack Continuation:</strong> After Round 1, both players total their pocketed pawn values (e.g. 100 vs. 90). For the next round, the trailing player puts 100% of their total on the board (all 90), and the leading player matches that exact value (90) on the board while keeping their extra pawns (10) safe in their bank!</li>
+                        <li>🏆 <strong>7. Winning:</strong> Continue playing rounds until one player loses all 190 points worth of pawns!</li>
+                        <li>🎯 <strong>8. Forward Striking & Striker Possession:</strong> Strikers can only rotate forward within a 150° cone (180° with -15° safety margin from both left and right baseline edges; backward shots behind the baseline are strictly forbidden). Whichever player finishes the round by pocketing the final pawn earns the striker in the subsequent round!</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button id="rulesGotItBtn" class="glass-btn action-btn primary-action" onclick="window.closeRulesModal && window.closeRulesModal(event)">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hardware Back Button Exit Confirmation Modal -->
+    <div id="exitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+        <div class="modal-card exit-modal-card">
+            <div class="exit-icon">🚪</div>
+            <h2 id="exitModalTitle" class="exit-title">PAUSE / EXIT</h2>
+            <p class="exit-sub">What would you like to do?</p>
+            <div class="exit-actions">
+                <button id="exitHomeBtn" class="glass-btn action-btn" onclick="window.returnToLandingScreen && window.returnToLandingScreen(event)">
+                    🏠 Main Menu
+                </button>
+                <button id="exitConfirmBtn" class="glass-btn action-btn danger-action" onclick="window.confirmExitApp && window.confirmExitApp(event)">
+                    🚪 Exit App
+                </button>
+                <button id="exitCancelBtn" class="glass-btn action-btn primary-action" onclick="window.cancelExitApp && window.cancelExitApp(event)">
+                    ▶️ Stay & Play
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opponent Exited Online Match Modal -->
+    <div id="opponentExitedModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="opponentExitedTitle">
+        <div class="modal-card exit-modal-card">
+            <div class="exit-icon">🚪</div>
+            <h2 id="opponentExitedTitle" class="exit-title">OPPONENT EXITED</h2>
+            <p id="opponentExitedSub" class="exit-sub">Your opponent left the match.</p>
+            <div class="exit-actions">
+                <button id="opponentExitHomeBtn" class="glass-btn action-btn primary-action" type="button">
+                    🏠 Main Menu
+                </button>
+                <button id="opponentExitStayBtn" class="glass-btn action-btn" type="button">
+                    👁️ Stay on Board
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Indian Ludo Pawn Movement Choice Modal (2 Pawns vs 1 Pawn) -->
+    <div id="pawnChoiceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pawnChoiceTitle">
+        <div class="modal-card pawn-choice-card">
+            <div class="modal-header">
+                <h3 id="pawnChoiceTitle" class="choice-title">CHOOSE MOVEMENT</h3>
+                <button id="pawnChoiceCloseBtn" class="close-btn" aria-label="Cancel">&times;</button>
+            </div>
+            <p id="pawnChoiceSubtitle" class="choice-sub">How many pawns would you like to move?</p>
+            <div class="choice-actions">
+                <button id="choiceMoveBothBtn" class="glass-btn choice-pill-btn pair-choice-btn">
+                    <div class="choice-btn-badge">2</div>
+                    <div class="choice-btn-content">
+                        <span class="choice-btn-title">Move Both (2 Pawns)</span>
+                        <span id="choiceBothDesc" class="choice-btn-desc">Move pair together</span>
+                    </div>
+                </button>
+                <button id="choiceMoveSingleBtn" class="glass-btn choice-pill-btn single-choice-btn">
+                    <div class="choice-btn-badge">1</div>
+                    <div class="choice-btn-content">
+                        <span class="choice-btn-title">Move Single (1 Pawn)</span>
+                        <span id="choiceSingleDesc" class="choice-btn-desc">Move single pawn</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Multiplayer Lobby Modal (Cloudflare Workers + Room ID) -->
+    <div id="onlineLobbyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onlineLobbyTitle">
+        <div class="modal-card online-lobby-card">
+            <div class="modal-header" style="justify-content: space-between; align-items: center;">
+                <h2 id="onlineLobbyTitle" style="color: #38bdf8; font-size: 1.2rem; font-weight: 800; margin: 0;">🌐 PLAY ONLINE</h2>
+                <button id="onlineCloseBtn" class="close-btn" aria-label="Close" type="button">&times;</button>
+            </div>
+
+            <!-- Simulated Top Banner Test Ad (Online Lobby) -->
+            <div id="lobbyTestAdBanner" class="test-ad-banner test-ad-banner-lobby" role="region" aria-label="Lobby Test Banner Ad">
+                <span class="test-ad-badge">TEST AD</span>
+                <div class="test-ad-copy" id="lobbyTestAdTap">
+                    <span class="test-ad-title">Lobby Banner • 320×50</span>
+                    <span class="test-ad-sub">Tap to test ad click</span>
+                </div>
+                <button type="button" class="test-ad-dismiss" id="lobbyTestAdCloseBtn" aria-label="Hide lobby test banner">&times;</button>
+            </div>
+
+            <div id="onlineErrorBanner" class="online-error-banner hidden"></div>
+
+            <!-- Step 1: Host or Join -->
+            <div id="onlineEntryPanel" class="online-panel">
+                <p class="online-sub">Create a room and share the Room ID, or enter a friend's Room ID to join.</p>
+                <button id="onlineHostCreateBtn" class="arcade-pill-play-btn cyan-btn" type="button" style="width: 100%; justify-content: center; margin-bottom: 0.9rem;">
+                    <span class="btn-play-icon">🏠</span>
+                    <span class="btn-text">HOST NEW ROOM</span>
+                </button>
+
+                <div class="online-divider"><span>OR JOIN WITH ROOM ID</span></div>
+
+                <div class="online-join-row">
+                    <input type="text" id="onlineJoinRoomInput" class="online-room-input" maxlength="8" placeholder="ROOM ID (e.g. K7M9P2)" autocomplete="off" />
+                    <button id="onlineJoinRoomBtn" class="arcade-pill-play-btn amber-btn" type="button" style="padding: 0.7rem 1.1rem;">
+                        <span class="btn-text">JOIN</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Inside Room Lobby -->
+            <div id="onlineRoomPanel" class="online-panel hidden">
+                <div class="online-room-code-box">
+                    <div class="online-room-code-label">SHARE ROOM ID</div>
+                    <div class="online-room-code-row">
+                        <span id="onlineRoomCodeDisplay" class="online-room-code-val">------</span>
+                        <button id="onlineCopyCodeBtn" class="glass-btn action-btn" type="button" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;">📋 Copy</button>
+                    </div>
+                </div>
+
+                <!-- Host Game Selector (Host chooses game for everyone) -->
+                <div id="onlineHostControls" class="online-host-controls hidden">
+                    <label class="online-field-label" for="onlineGameSelect">🎮 Choose Game (For All Players):</label>
+                    <select id="onlineGameSelect" class="glass-select" style="width: 100%; margin-bottom: 0.55rem;">
+                        <option value="ludo">👑 Ludo Classic</option>
+                        <option value="bottleneck">🎲 Indian Ludo (Ashta Chamma)</option>
+                        <option value="carrom">🎯 Carrom</option>
+                    </select>
+
+                    <div id="onlinePlayerCountRow">
+                        <label class="online-field-label" for="onlinePlayerCountSelect">👥 Players:</label>
+                        <select id="onlinePlayerCountSelect" class="glass-select" style="width: 100%;">
+                            <option value="2">2 Players</option>
+                            <option value="3">3 Players</option>
+                            <option value="4" selected>4 Players</option>
+                            <option value="2v2" id="online2v2Option">2v2 (Teams)</option>
+                        </select>
+                    </div>
+
+                    <div id="onlineCarromRuleRow" class="hidden">
+                        <label class="online-field-label" for="onlineCarromRuleSelect">🎯 Carrom Rule:</label>
+                        <select id="onlineCarromRuleSelect" class="glass-select" style="width: 100%;">
+                            <option value="freestyle">🎯 Any Pawn (Freestyle)</option>
+                            <option value="color_lock">⚪⚫ Assigned Color (1 Pawn = 1 Pt)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Guest Read-Only Game Choice Notice -->
+                <div id="onlineGuestGameNotice" class="online-guest-notice hidden">
+                    🎮 Host selected: <strong id="onlineGuestGameText">Ludo Classic (4 Players)</strong>
+                </div>
+
+                <!-- Connected Players List -->
+                <div class="online-players-section">
+                    <div class="online-field-label">Players in Room:</div>
+                    <div id="onlinePlayersList" class="online-players-list"></div>
+                </div>
+
+                <div class="online-room-actions">
+                    <button id="onlineStartMatchBtn" class="arcade-pill-play-btn cyan-btn" type="button" style="flex: 1; justify-content: center;">
+                        <span class="btn-play-icon">▶</span>
+                        <span class="btn-text">START MATCH</span>
+                    </button>
+                    <div id="onlineWaitingHostMsg" class="online-waiting-msg hidden">⏳ Waiting for Host to start...</div>
+                    <button id="onlineLeaveRoomBtn" class="glass-btn action-btn" type="button" style="padding: 0.65rem 0.9rem; color: #fca5a5;">Leave</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulated Interstitial Test Ad Modal (Post-Match) -->
+    <div id="testInterstitialModal" class="modal-backdrop test-interstitial-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="testInterstitialTitle">
+        <div class="modal-card test-interstitial-card">
+            <div class="test-interstitial-topbar">
+                <span class="test-ad-badge">TEST INTERSTITIAL AD</span>
+                <button id="testInterstitialCloseBtn" class="test-interstitial-close-btn" type="button" disabled>Wait 3s</button>
+            </div>
+            <div class="test-interstitial-body">
+                <div class="test-interstitial-icon">📢</div>
+                <h2 id="testInterstitialTitle" class="test-interstitial-title">Simulated Full-Screen Ad</h2>
+                <p class="test-interstitial-desc">This test interstitial appears after a match finishes when tapping Play Again or Main Menu.</p>
+                <button id="testInterstitialCtaBtn" class="arcade-pill-play-btn amber-btn test-interstitial-cta" type="button">
+                    <span class="btn-play-icon">✨</span>
+                    <span class="btn-text">Test Ad Action</span>
+                </button>
+                <div id="testInterstitialFeedback" class="test-interstitial-feedback hidden">✓ Test ad interaction recorded</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Bundle Dependencies -->
+    <script src="js/game.js"></script>
+    <script src="js/bottleneck.js"></script>
+    <script src="js/ludo.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/carrom.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

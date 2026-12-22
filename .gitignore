@@ -1,0 +1,28 @@
+# Dependencies & Node
+node_modules/
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+
+# Unity generated folders
+UnityLudo/Library/
+UnityLudo/Temp/
+UnityLudo/Logs/
+UnityLudo/obj/
+UnityLudo/Build/
+UnityLudo/Builds/
+UnityLudo/UserSettings/
+UnityLudo/.vs/
+UnityLudo/*.csproj
+UnityLudo/*.sln
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
